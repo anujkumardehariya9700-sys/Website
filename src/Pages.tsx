@@ -1,71 +1,210 @@
-import { useState, type FormEvent } from 'react'
-import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, CheckCircle2, Clock3, GraduationCap, MapPin, Phone, Mail, ShieldCheck, UserRound, Newspaper } from 'lucide-react'
+import {
+  ArrowRight, Award, BookOpen, CalendarDays, CheckCircle2, Clock3, Globe, Mail, MapPin, MessageCircle,
+  Newspaper, Phone, ShieldCheck, Sparkles,
+} from 'lucide-react'
+import { CourseExplorer, DeptGrid, EnquiryForm, FAQ, FacultyCard, FeatureGrid, Leaders, OrgChart, PageHero, SectionHeading } from './components'
+import { blogArticles, brand, contact, exams, faculty, faqs, included } from './data'
 
-function PageIntro({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
-  return <section className="page-hero"><div className="container"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{description}</p></div></section>
+function SampleBanner({ children }: { children: string }) {
+  return <div className="sample-banner"><span>Sample content</span><p>{children}</p></div>
 }
 
-function CourseCard({ title, exam, duration, mode, description, topics, batch, schedule, fee }: { title: string; exam: string; duration: string; mode: string; description: string; topics: string[]; batch: string; schedule: string; fee: string }) {
-  return <article className="detail-card course-detail-card"><div className="detail-card-top"><span className="detail-icon"><BookOpen size={20}/></span><span className="course-tag">{exam}</span></div><h2>{title}</h2><p>{description}</p><div className="course-meta"><span><Clock3 size={15}/>{duration}</span><span><GraduationCap size={16}/>{mode}</span></div><div className="course-sample-details"><span><CalendarDays size={15}/><b>Next batch</b>{batch}</span><span><Clock3 size={15}/><b>Class time</b>{schedule}</span></div><h3>Programme includes</h3><ul>{topics.map((topic) => <li key={topic}><span className="list-dot"/>{topic}</li>)}</ul><div className="course-price"><span>Sample fee</span><b>{fee}</b><small>Demo price · confirm with admissions</small></div><a className="under-link" href={`/contact?course=${encodeURIComponent(title)}`}>Enquire about this course <ArrowRight size={16}/></a></article>
+export function AboutPage() {
+  return (
+    <>
+      <PageHero crumb="About" title={brand.name} description={`${brand.type} — ${brand.promise}. ${brand.taglines[1]}।`} />
+      <section className="section">
+        <div className="container about-intro">
+          <div>
+            <SectionHeading eyebrow="Who we are" title={<>A modern, disciplined, <span className="hl">result-oriented</span> institution.</>} />
+            <p className="lead">चाणक्य IAS गुरुकुल केवल एक कोचिंग संस्थान नहीं, बल्कि एक आधुनिक, अनुशासित और परिणाम-आधारित Civil Services एवं Competitive Exams संस्थान है।</p>
+            <p>We prepare students for Civil Services, Police, Force, Teacher, Higher Education and central government exams in Barwani — with expert faculty, our own study material, a regular test and evaluation system, a library and self-study zone, and personal mentorship for every student.</p>
+          </div>
+          <div className="tagline-card">
+            <Sparkles size={26} />
+            <span className="eyebrow">Our taglines</span>
+            {brand.taglines.map((t) => <p key={t}>“{t}”</p>)}
+            <div className="value-row">{brand.values.map((v) => <span key={v}>{v}</span>)}</div>
+          </div>
+        </div>
+      </section>
+      <section className="section bg-soft">
+        <div className="container">
+          <SectionHeading center eyebrow="संस्थान की विशेषताएँ" title={<>Gurukul <span className="hl">features</span></>} copy="What every student at Chanakya IAS Gurukul gets." />
+          <FeatureGrid />
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <SectionHeading center eyebrow="संगठनात्मक ढाँचा" title={<>Our <span className="hl">organisation</span></>} copy="A professional structure so that academics, administration, tests and student support each get dedicated attention." />
+          <OrgChart />
+        </div>
+      </section>
+      <section className="section bg-soft">
+        <div className="container">
+          <SectionHeading center eyebrow="प्रमुख विभाग" title={<>Our <span className="hl">departments</span></>} />
+          <DeptGrid />
+        </div>
+      </section>
+    </>
+  )
 }
 
 export function CoursesPage() {
-  return <><PageIntro eyebrow="PROGRAMMES FOR YOUR NEXT STEP" title="Find the course that fits your journey." description="Structured preparation for UPSC Civil Services and State Public Service Commission examinations. Course schedules, mode and availability may vary by centre."/><section className="page-content"><div className="container"><div className="sample-data-banner"><span>DESIGN PREVIEW</span><p>Batch dates, schedules and fees below are sample data to demonstrate the course layout.</p></div><div className="page-section-heading"><span className="eyebrow">UPSC &amp; STATE PSC</span><h2>Choose a programme.</h2><p>Compare the sample batches and course inclusions, then enquire about your preferred programme.</p></div><div className="detail-grid"><CourseCard title="Civil Services Foundation" exam="UPSC · FOUNDATION" duration="12 months" mode="Classroom" batch="12 Jan 2027" schedule="Mon–Fri · 8:00 AM" fee="₹85,000" description="Build a strong base in the subjects and skills used across the Civil Services examination." topics={['NCERT and core subject foundations', 'Current affairs and discussion', 'Study planning and mentor guidance', 'Regular practice and progress reviews']}/><CourseCard title="Integrated GS Programme" exam="UPSC · PRELIMS + MAINS" duration="10 months" mode="Classroom + online" batch="20 Jan 2027" schedule="Mon–Sat · 2:00 PM" fee="₹1,10,000" description="An integrated general studies programme designed to connect Prelims preparation with Mains answer writing." topics={['General Studies paper coverage', 'Prelims practice and revision', 'Mains answer writing practice', 'Current affairs integration']}/><CourseCard title="State Civil Services Programme" exam="MPPSC · FOUNDATION" duration="9 months" mode="Classroom" batch="5 Feb 2027" schedule="Mon–Fri · 10:00 AM" fee="₹72,000" description="Prepare for State PSC examinations with focused general studies and MP-specific subjects." topics={['General studies foundations', 'Madhya Pradesh history and geography', 'Objective and descriptive practice', 'State exam-focused guidance']}/><CourseCard title="Prelims Test Series" exam="UPSC / MPPSC · TEST SERIES" duration="16 tests" mode="In person" batch="1 Mar 2027" schedule="Sunday · 9:00 AM" fee="₹8,500" description="Practise objective questions in a timed setting and use test analysis to guide revision." topics={['Topic-wise practice sets', 'Full-length mock tests', 'Answer explanations', 'Performance review']}/><CourseCard title="Mains Answer Writing" exam="UPSC · MAINS" duration="4 months" mode="Classroom" batch="15 Feb 2027" schedule="Tue–Sat · 4:00 PM" fee="₹24,000" description="Develop a consistent approach to structuring, writing and reviewing descriptive answers." topics={['Answer structure and clarity', 'Timed writing practice', 'Feedback on submitted answers', 'Essay and General Studies practice']}/><CourseCard title="CSAT Foundation" exam="UPSC · CSAT PAPER II" duration="3 months" mode="Classroom + online" batch="10 Feb 2027" schedule="Wed–Sat · 5:30 PM" fee="₹18,000" description="Strengthen comprehension, logical reasoning and quantitative aptitude with regular guided practice." topics={['Reading comprehension', 'Logical reasoning', 'Basic numeracy and data interpretation', 'Timed practice and doubt sessions']}/></div><div className="notice-box"><ShieldCheck size={19}/><p><b>Demo information:</b> Batch dates, timings and fees above are placeholders for the design preview. Contact admissions for confirmed course details.</p><a href="/contact">Ask admissions <ArrowRight size={15}/></a></div></div></section></>
+  return (
+    <>
+      <PageHero crumb="Courses" title="Courses & departments" description="Civil Services, Police, Force, Teacher exams, Higher Education, central exams and Foundation courses — all under one roof." />
+      <section className="section">
+        <div className="container">
+          <div className="included-box">
+            <div><Award size={24} /><b>Included in every course</b></div>
+            <ul>{included.map((i) => <li key={i}><CheckCircle2 size={16} /> {i}</li>)}</ul>
+          </div>
+          <CourseExplorer />
+          <div className="notice-box"><ShieldCheck size={22} /><p><b>Fees & batch timings:</b> call or WhatsApp {contact.phones[0].label} / {contact.phones[1].label}, or send an enquiry. Free career counselling helps you choose the right course.</p><a className="btn btn-primary btn-sm" href="/contact">Talk to a counsellor</a></div>
+        </div>
+      </section>
+    </>
+  )
 }
-
-const facultyAreas = [
-  { name: 'Dr. Kavita Sharma', subject: 'Indian Polity & Governance', qualification: 'Ph.D. Political Science', experience: '12 years teaching experience', initials: 'KS', color: 'navy' },
-  { name: 'Rahul Verma', subject: 'History & Indian Culture', qualification: 'M.A. History · UGC-NET', experience: '9 years teaching experience', initials: 'RV', color: 'saffron' },
-  { name: 'Meera Joshi', subject: 'Geography & Environment', qualification: 'M.Sc. Geography', experience: '8 years teaching experience', initials: 'MJ', color: 'teal' },
-  { name: 'Amit Deshmukh', subject: 'Economy & Current Affairs', qualification: 'M.A. Economics', experience: '10 years teaching experience', initials: 'AD', color: 'plum' },
-]
 
 export function TeachersPage() {
-  return <><PageIntro eyebrow="MEET YOUR ACADEMIC TEAM" title="Learn from subject experts." description="Experienced educators bring clarity to complex topics and help aspirants build a consistent preparation routine."/><section className="page-content"><div className="container"><div className="sample-data-banner"><span>DESIGN PREVIEW</span><p>Faculty names, qualifications and experience below are sample profiles.</p></div><div className="page-section-heading"><span className="eyebrow">FACULTY &amp; MENTORS</span><h2>Guidance across core subjects.</h2><p>Meet the faculty who help students understand the syllabus, practise effectively and stay on track.</p></div><div className="detail-grid faculty-grid">{facultyAreas.map((item, index) => <article className="detail-card faculty-card faculty-profile-card" key={item.name}><div className="faculty-count">0{index + 1} <span>· CHANAKYA FACULTY</span></div><div className={`faculty-avatar ${item.color}`}>{item.initials}</div><span className="course-tag">{item.subject}</span><h2>{item.name}</h2><p className="faculty-qualification">{item.qualification}</p><p>{item.experience}</p><a href="/contact" className="under-link">Ask about this faculty <ArrowRight size={16}/></a></article>)}</div><div className="faculty-note"><span className="eyebrow">CLASSROOM SUPPORT</span><p>Weekly doubt-clearing, answer-writing reviews and study plan check-ins are included in the sample programme experience.</p><a className="button button-dark" href="/contact">Contact admissions <ArrowUpRight size={16}/></a></div></div></section></>
+  return (
+    <>
+      <PageHero crumb="Faculty & team" title="Faculty & team" description="विषय विशेषज्ञ एवं सहयोगी आचार्य — separate, experienced faculty for every subject." />
+      <section className="section">
+        <div className="container">
+          <SectionHeading eyebrow="Faculty" title={<>Our <span className="hl">subject experts</span></>} />
+          <div className="faculty-grid">{faculty.map((p) => <FacultyCard key={p.name} person={p} />)}</div>
+          <div className="support-grid">
+            <div><CalendarDays size={24} /><h3>Regular doubt classes</h3><p>नियमित डाउट क्लास — dedicated time to clear doubts subject by subject.</p></div>
+            <div><BookOpen size={24} /><h3>Own study material</h3><p>Notes, handwritten notes, short notes and topic-wise PYQ analysis prepared by our faculty.</p></div>
+            <div><ShieldCheck size={24} /><h3>Faculty performance review</h3><p>Teacher attendance, class monitoring and regular performance reviews.</p></div>
+          </div>
+        </div>
+      </section>
+      <section className="section bg-soft">
+        <div className="container">
+          <SectionHeading center eyebrow="संगठनात्मक ढाँचा" title={<>Our <span className="hl">organisation</span></>} />
+          <OrgChart />
+        </div>
+      </section>
+    </>
+  )
 }
-
-const exams = [
-  { title: 'UPSC Civil Services Examination', short: 'UPSC CSE', copy: 'The Union Public Service Commission conducts the Civil Services Examination to recruit for services including IAS, IPS and Indian Foreign Service. The exam is conducted in stages.', stages: ['Preliminary Examination', 'Main Examination', 'Personality Test'] },
-  { title: 'State Public Service Commission exams', short: 'STATE PSC', copy: 'State PSCs conduct recruitment examinations for state civil services and other posts. Syllabus, language requirements, eligibility and stages vary by state and notification.', stages: ['State-specific notification', 'Preliminary / screening stage (where applicable)', 'Mains and interview stages (as notified)'] },
-]
 
 export function ExamsPage() {
-  return <><PageIntro eyebrow="KNOW THE EXAM YOU’RE PREPARING FOR" title="Understand the stages. Plan your preparation." description="A clear picture of the examination helps you plan your time and focus. Always check the latest official notification for authoritative details."/><section className="page-content"><div className="container"><div className="exam-grid">{exams.map((exam) => <article className="detail-card exam-card" key={exam.short}><span className="course-tag">{exam.short}</span><h2>{exam.title}</h2><p>{exam.copy}</p><h3>Typical stages</h3><ol>{exam.stages.map((stage, i) => <li key={stage}><span>{String(i + 1).padStart(2, '0')}</span>{stage}</li>)}</ol><a className="under-link" href={`/courses`}>Explore preparation courses <ArrowRight size={16}/></a></article>)}</div><div className="exam-guidance"><div><CalendarDays size={20}/><h3>Check the official notification</h3><p>Dates, eligibility, attempts, syllabus and selection stages can change. Confirm all exam-specific rules with the relevant commission’s official notification for your exam year.</p></div><div><BookOpen size={20}/><h3>Build a preparation plan</h3><p>Our academic team can help you understand how a course is structured around your target examination and current preparation stage.</p></div></div><a className="button button-dark" href="/contact">Talk to an academic advisor <ArrowUpRight size={16}/></a></div></section></>
+  return (
+    <>
+      <PageHero crumb="Exams" title="Exams we prepare for" description="From UPSC and MPPSC to Police, teacher, NET/SET and central government exams. Always check the latest official notification for authoritative details." />
+      <section className="section">
+        <div className="container">
+          <SectionHeading eyebrow="Civil Services" title={<>Know the <span className="hl">exam stages</span></>} />
+          <div className="exam-grid">
+            {exams.map((e) => (
+              <article className="exam-card" key={e.short}>
+                <div className="exam-head"><span className="exam-code">{e.short}</span></div>
+                <h3>{e.title}</h3>
+                <p>{e.copy}</p>
+                <h4>Exam stages</h4>
+                <ol className="stage-list">{e.stages.map((s, i) => <li key={s.name}><span>{i + 1}</span><div><b>{s.name}</b><small>{s.note}</small></div></li>)}</ol>
+                <a className="link-arrow" href="/courses?dept=civil">Civil Services courses <ArrowRight size={17} /></a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section bg-soft">
+        <div className="container">
+          <SectionHeading eyebrow="All departments" title={<>Every exam, <span className="hl">one institute</span></>} />
+          <DeptGrid />
+          <div className="support-grid two">
+            <div><CalendarDays size={24} /><h3>Check the official notification</h3><p>Dates, eligibility, attempts, syllabus and selection stages can change. Confirm all exam-specific rules with the official notification for your exam year.</p></div>
+            <div><BookOpen size={24} /><h3>Get a preparation plan</h3><p>लक्ष्य आधारित अध्ययन योजना — our counsellors help you plan around your target exam and current preparation stage.</p></div>
+          </div>
+        </div>
+      </section>
+    </>
+  )
 }
 
-const blogArticles = [
-  { slug: 'weekly-upsc-study-plan', category: 'PREPARATION STRATEGY', title: 'How to build a realistic weekly UPSC study plan', date: '12 Nov 2026', read: '6 min read', excerpt: 'Balance classroom learning, self-study, revision and answer writing with a weekly plan you can actually follow.', body: ['A useful study plan starts with your available hours and the topics you need to cover. Begin by mapping the syllabus into manageable weekly goals instead of trying to finish everything at once.', 'Reserve time for revision and practice tests. After each test, review your mistakes and use them to decide what to study next. This keeps your plan connected to your progress.', 'Leave a little flexibility in the week. A realistic plan is one you can return to after a difficult day, not one that depends on every day going perfectly.'] },
-  { slug: 'mppsc-preparation-guide', category: 'MPPSC GUIDE', title: 'Starting your Madhya Pradesh state services preparation', date: '08 Nov 2026', read: '5 min read', excerpt: 'Understand the notification, syllabus and Madhya Pradesh-specific topics before creating your study routine.', body: ['Start with the latest MPPSC notification and syllabus. Note the examination stages, papers and any state-specific requirements for the exam cycle you are targeting.', 'Build your General Studies foundations, then add Madhya Pradesh history, geography, economy and current affairs to your weekly schedule. Use official sources to verify examination details.', 'Regular revision and timed practice help you identify gaps early. Review your mock tests and adjust your plan as you move through the syllabus.'] },
-  { slug: 'mains-answer-writing', category: 'ANSWER WRITING', title: 'A simple structure for stronger Mains answers', date: '02 Nov 2026', read: '4 min read', excerpt: 'Practise clear introductions, organised points and relevant conclusions within the time available.', body: ['Read the question carefully and identify its directive, such as discuss, analyse or evaluate. The directive tells you what kind of response the examiner is looking for.', 'Use a short introduction, organise the main points with clear headings or logical paragraphs, and finish with a concise conclusion. Add examples where they support your argument.', 'Practise under timed conditions and review your answers against the question. Consistent feedback helps improve relevance, structure and clarity.'] },
-  { slug: 'current-affairs-revision', category: 'CURRENT AFFAIRS', title: 'A practical way to revise current affairs every week', date: '26 Oct 2026', read: '5 min read', excerpt: 'Connect important news to syllabus topics and revisit your notes through short, regular revision sessions.', body: ['Avoid collecting more material than you can revise. Choose a dependable source, make concise notes and connect important topics to the relevant parts of your syllabus.', 'Set aside a weekly review session. Group related developments under themes such as polity, economy, environment and international relations.', 'Use practice questions to check recall. If a topic is difficult to remember, return to the core concept and update your notes with only the most useful details.'] },
-]
-
 export function BlogsPage({ slug }: { slug?: string }) {
-  const article = blogArticles.find((item) => item.slug === slug)
-  if (article) return <><PageIntro eyebrow={article.category} title={article.title} description={article.excerpt}/><article className="page-content"><div className="container blog-article"><div className="blog-article-meta"><span>{article.date}</span><span>{article.read}</span><span className="demo-pill">SAMPLE ARTICLE</span></div>{article.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<div className="blog-article-cta"><h2>Need help planning your preparation?</h2><a href="/contact" className="button button-dark">Talk to admissions <ArrowUpRight size={16}/></a></div></div></article></>
-  return <><PageIntro eyebrow="THE CHANAKYA STUDY DESK" title="Practical guidance for your exam preparation." description="Sample articles on UPSC strategy, MPPSC preparation, answer writing and current affairs revision."/><section className="page-content"><div className="container"><div className="sample-data-banner"><span>DESIGN PREVIEW</span><p>Article titles, dates and content below are sample material for the website layout.</p></div><div className="blog-page-grid">{blogArticles.map((item, index) => <article className="blog-page-card" key={item.slug}><a href={`/blogs/${item.slug}`} className={`blog-page-cover blog-cover-tone-${index % 4}`}><Newspaper size={27}/><span>CHANAKYA<br/>STUDY DESK</span><b>0{index + 1}</b></a><div className="blog-page-card-content"><span className="course-tag">{item.category}</span><h2><a href={`/blogs/${item.slug}`}>{item.title}</a></h2><p>{item.excerpt}</p><div className="blog-page-card-foot"><span>{item.date} · {item.read}</span><a href={`/blogs/${item.slug}`}>Read article <ArrowRight size={14}/></a></div></div></article>)}</div></div></section></>
+  const article = blogArticles.find((a) => a.slug === slug)
+  if (article) {
+    const others = blogArticles.filter((a) => a.slug !== article.slug).slice(0, 3)
+    return (
+      <>
+        <PageHero crumb="Study desk" title={article.title} description={article.excerpt} />
+        <section className="section">
+          <div className="container article-layout">
+            <article className="article">
+              <div className="article-meta"><span className="chip">{article.category}</span><span>{article.date}</span><span>{article.read}</span></div>
+              {article.body.map((p) => <p key={p}>{p}</p>)}
+              <div className="article-cta"><h3>Need help planning your preparation?</h3><a className="btn btn-primary" href="/contact">Talk to a counsellor</a></div>
+            </article>
+            <aside className="article-aside">
+              <h4>More from the study desk</h4>
+              {others.map((a) => <a key={a.slug} href={`/blogs/${a.slug}`}><small>{a.category}</small><b>{a.title}</b></a>)}
+            </aside>
+          </div>
+        </section>
+      </>
+    )
+  }
+  return (
+    <>
+      <PageHero crumb="Study desk" title="The Chanakya study desk" description="Articles on preparation strategy, MPPSC, answer writing and current affairs revision." />
+      <section className="section">
+        <div className="container">
+          <SampleBanner>Article dates are placeholders — update them when you publish real articles.</SampleBanner>
+          <div className="blog-grid two">
+            {blogArticles.map((a, i) => (
+              <a className="blog-card" href={`/blogs/${a.slug}`} key={a.slug}>
+                <div className={`blog-cover tone-${['navy', 'saffron', 'teal', 'plum'][i % 4]}`}><Newspaper size={34} /><span>{a.category}</span></div>
+                <div className="blog-body"><small>{a.date} · {a.read}</small><h3>{a.title}</h3><p>{a.excerpt}</p><span className="res-link">Read article <ArrowRight size={15} /></span></div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  )
 }
 
 export function ContactPage() {
-  const [submitted, setSubmitted] = useState(false)
-  const [error, setError] = useState('')
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const form = event.currentTarget
-    const data = new FormData(form)
-    const subject = encodeURIComponent('Course enquiry — Chanakya IAS Academy')
-    const body = encodeURIComponent(`Name: ${data.get('name')}\nPhone: ${data.get('phone')}\nEmail: ${data.get('email')}\nTarget exam: ${data.get('exam')}\nPreferred centre: ${data.get('centre')}\nMessage: ${data.get('message')}`)
-    setError('')
-    setSubmitted(true)
-    window.location.href = `mailto:Chanakyaiasgurul@gmail.com?cc=anujkumardehariya9700@gmail.com&subject=${subject}&body=${body}`
-  }
-  return <><PageIntro eyebrow="LET’S TALK ABOUT YOUR NEXT STEP" title="A good conversation can bring clarity." description="Tell us a little about your goals and our admissions team can help you explore courses and batch options."/><section className="page-content contact-content"><div className="container contact-grid"><div className="contact-aside"><span className="eyebrow">GET IN TOUCH</span><h2>Start with a question.</h2><p>Ask about course fit, current batches, fees or the nearest centre. We’ll help you find the information you need.</p><div className="contact-detail"><span><Mail size={18}/></span><div><b>Email</b><p><a href="mailto:Chanakyaiasgurul@gmail.com">Chanakyaiasgurul@gmail.com</a><br/><a href="mailto:anujkumardehariya9700@gmail.com">anujkumardehariya9700@gmail.com</a></p></div></div><div className="contact-detail"><span><Phone size={18}/></span><div><b>Call or WhatsApp</b><p><a href="tel:+917803998695">78039 98695</a> · <a href="https://wa.me/917803998695">WhatsApp</a><br/><a href="tel:+917828213659">78282 13659</a> · <a href="https://wa.me/917828213659">WhatsApp</a></p></div></div><div className="contact-detail"><span><MapPin size={18}/></span><div><b>Visit us</b><p>Mahendr Takij Square, Jaiman Colony,<br/>Barwani (MP)</p><a className="contact-map-link" href="https://maps.google.com/?q=Mahendr+Takij+Square+Jaiman+Colony+Barwani+MP" target="_blank" rel="noreferrer">Open in Maps <ArrowUpRight size={13}/></a></div></div><div className="contact-detail"><span><UserRound size={18}/></span><div><b>Academy leadership</b><p>Dr. Anuj Kumar · Director<br/>Ashish Mehra · Founder</p><p><a href="tel:+919301319594">9301319594</a> · <a href="mailto:anujkumardehariya9700@gmail.com">Email Director</a></p></div></div></div><form className="contact-form" onSubmit={handleSubmit}><h2>Send an enquiry</h2><p>Fields marked * are required.</p><div className="form-row"><label>Your name *<input name="name" required placeholder="Full name"/></label><label>Phone number *<input name="phone" type="tel" required placeholder="10-digit number" pattern="[0-9+() -]{8,18}"/></label></div><div className="form-row"><label>Email address<input name="email" type="email" placeholder="you@example.com"/></label><label>Target exam<select name="exam" defaultValue=""><option value="" disabled>Select an exam</option><option>UPSC Civil Services</option><option>State PSC</option><option>Not decided yet</option></select></label></div><label>Preferred city / centre<input name="centre" placeholder="Your city"/></label><label>Your question<textarea name="message" rows={4} placeholder="What would you like to know?"/></label><label className="consent-check"><input type="checkbox" required/>I agree to be contacted about my enquiry and have read the <a href="/privacy-policy">Privacy Policy</a>.</label>{error && <p className="form-error">{error}</p>}{submitted && <p className="form-success"><CheckCircle2 size={17}/> Your email app should open with your enquiry. Send the email to complete the request.</p>}<button className="button button-dark" type="submit">Continue to email <ArrowUpRight size={16}/></button><small>The form opens your default email app. It does not send your details until you review and send the email.</small></form></div></section></>
+  return (
+    <>
+      <PageHero crumb="Contact" title="Contact & admissions" description="Tell us about your goals and our admissions team will help you choose the right course and batch." />
+      <section className="section">
+        <div className="container contact-grid">
+          <div className="contact-info">
+            <SectionHeading eyebrow="Get in touch" title="We're here to help." copy="Ask about courses, batch timings or fees — or visit us for free career counselling." />
+            <div className="contact-cards">
+              <div className="contact-card"><span><Phone size={20} /></span><div><b>Call us</b>{contact.phones.map((p) => <a key={p.tel} href={`tel:${p.tel}`}>{p.label}</a>)}</div></div>
+              <div className="contact-card"><span><MessageCircle size={20} /></span><div><b>WhatsApp</b><a href={contact.whatsapp} target="_blank" rel="noreferrer">78039 98695</a><a href="https://wa.me/917828213659" target="_blank" rel="noreferrer">78282 13659</a></div></div>
+              <div className="contact-card"><span><Mail size={20} /></span><div><b>Email &amp; web</b><a href={`mailto:${contact.email}`}>{contact.email}</a><a href={`https://${contact.website}`}><Globe size={13} /> {contact.website}</a></div></div>
+              <div className="contact-card"><span><MapPin size={20} /></span><div><b>Visit us</b><p>{contact.address}</p><a href={contact.maps} target="_blank" rel="noreferrer">Open in Google Maps</a></div></div>
+            </div>
+            <div className="hours"><Clock3 size={18} /> <span><b>Help desk:</b> admissions, fees and complaints — हेल्प डेस्क एवं शिकायत निवारण</span></div>
+            <Leaders />
+          </div>
+          <EnquiryForm title="Send an enquiry" />
+        </div>
+      </section>
+      <section className="section bg-soft">
+        <div className="container narrow">
+          <SectionHeading center eyebrow="FAQs" title="Common questions" />
+          <FAQ items={faqs} />
+        </div>
+      </section>
+    </>
+  )
 }
 
 function LegalPage({ type }: { type: 'privacy' | 'terms' }) {
   const privacy = type === 'privacy'
-  return <><PageIntro eyebrow={privacy ? 'YOUR INFORMATION' : 'PLEASE READ BEFORE ENROLLING'} title={privacy ? 'Privacy Policy' : 'Terms & Conditions'} description={`${privacy ? 'A draft overview of how the academy may handle enquiry information.' : 'A draft overview of the terms for using this website and enquiring about courses.'} Please confirm these details with the academy before publishing.`}/><section className="page-content"><article className="container legal-content"><div className="legal-notice"><ShieldCheck size={19}/><p><b>Academy review required.</b> This is a starter draft for the website. Replace it with the academy’s actual practices, legal entity, contact details, fees, refund rules and applicable jurisdiction before publishing.</p></div><p className="legal-updated">Last updated: [Add publication date]</p>{privacy ? <><h2>1. Who we are</h2><p>Chanakya IAS Academy (“we”, “us” or “the Academy”) provides information about civil services preparation courses. Our contact location is Mahendr Takij Square, Jaiman Colony, Barwani (MP). Add the Academy’s registered entity name and confirm the privacy contact before publishing this policy.</p><h2>2. Information you provide</h2><p>If you contact us through an enquiry form, we may receive the details you choose to provide, such as your name, phone number, email address, target examination, preferred city and message. The current website form opens your email application; information is sent only if you choose to send that email.</p><h2>3. How information may be used</h2><p>Information provided in an enquiry may be used to respond to your questions, share course and batch information, arrange a requested call back, and maintain records of enquiries. Add any other actual uses here.</p><h2>4. Sharing and retention</h2><p>Describe the service providers and other parties, if any, with whom enquiry information is shared, why it is shared, and how long the information is retained. Do not publish this draft until those practices have been confirmed.</p><h2>5. Cookies and analytics</h2><p>State whether this website uses cookies, analytics, advertising tools or embedded third-party services, and explain how visitors can manage them.</p><h2>6. Your choices</h2><p>Explain how a visitor can request access, correction or deletion of their information, withdraw consent or stop receiving communications. You can reach us at <a href="mailto:Chanakyaiasgurul@gmail.com">Chanakyaiasgurul@gmail.com</a>.</p><h2>7. Children</h2><p>Add the Academy’s policy for enquiries or course registrations from individuals under the age of 18, including any required parent or guardian involvement.</p><h2>8. Changes and contact</h2><p>We may update this policy when our practices change. Confirm the effective date and contact details before this page is made public. Contact: <a href="mailto:Chanakyaiasgurul@gmail.com">Chanakyaiasgurul@gmail.com</a>, or call 78039 98695 / 78282 13659.</p></> : <><h2>1. Website information</h2><p>This website provides general information about Chanakya IAS Academy and its preparation programmes. Course details, schedules, availability, faculty and delivery modes may vary by centre and batch.</p><h2>2. Enquiries and enrolment</h2><p>Submitting an enquiry does not constitute admission or reserve a seat. Enrolment is subject to the Academy’s confirmed application process, applicable course terms and seat availability.</p><h2>3. Fees, cancellations and refunds</h2><p>Ask the Academy for the current written fee schedule and applicable cancellation, transfer and refund policy before paying. Insert the complete, approved terms here before accepting online payments or enrolments.</p><h2>4. Examination information</h2><p>Exam dates, eligibility, syllabus and selection processes are determined by the relevant public service commission and may change. Refer to the current official notification. The Academy’s website is not an official commission website.</p><h2>5. Website content and availability</h2><p>We aim to keep website information current, but do not guarantee that every item is complete, error-free or continuously available. Course material and original website content may not be copied or redistributed without permission, subject to applicable law.</p><h2>6. External links</h2><p>Links to third-party websites are provided for convenience. The Academy does not control their content or privacy practices.</p><h2>7. Updates and contact</h2><p>These terms may be updated. Add the Academy’s full legal name, registered address, governing law, dispute resolution process and contact details before publication. Contact Chanakya IAS Academy at <a href="mailto:Chanakyaiasgurul@gmail.com">Chanakyaiasgurul@gmail.com</a> or call 78039 98695 / 78282 13659. Address: Mahendr Takij Square, Jaiman Colony, Barwani (MP).</p></>}</article></section></>
+  return <><PageHero crumb={privacy ? 'Privacy policy' : 'Terms & conditions'} title={privacy ? 'Privacy Policy' : 'Terms & Conditions'} description={`${privacy ? 'A draft overview of how the institute may handle enquiry information.' : 'A draft overview of the terms for using this website and enquiring about courses.'} Please confirm these details with the institute before publishing.`} /><section className="section"><article className="container legal-content"><div className="legal-notice"><ShieldCheck size={19}/><p><b>Institute review required.</b> This is a starter draft for the website. Replace it with the institute’s actual practices, legal entity, contact details, fees, refund rules and applicable jurisdiction before publishing.</p></div><p className="legal-updated">Last updated: [Add publication date]</p>{privacy ? <><h2>1. Who we are</h2><p>Chanakya IAS Gurukul (“we”, “us” or “the Institute”) provides information about civil services preparation courses. Our contact location is Mahendra Takij Square, Jaiman Colony, Barwani (MP). Add the Institute’s registered entity name and confirm the privacy contact before publishing this policy.</p><h2>2. Information you provide</h2><p>If you contact us through an enquiry form, we may receive the details you choose to provide, such as your name, phone number, email address, target examination, preferred city and message. The current website form opens your email application; information is sent only if you choose to send that email.</p><h2>3. How information may be used</h2><p>Information provided in an enquiry may be used to respond to your questions, share course and batch information, arrange a requested call back, and maintain records of enquiries. Add any other actual uses here.</p><h2>4. Sharing and retention</h2><p>Describe the service providers and other parties, if any, with whom enquiry information is shared, why it is shared, and how long the information is retained. Do not publish this draft until those practices have been confirmed.</p><h2>5. Cookies and analytics</h2><p>State whether this website uses cookies, analytics, advertising tools or embedded third-party services, and explain how visitors can manage them.</p><h2>6. Your choices</h2><p>Explain how a visitor can request access, correction or deletion of their information, withdraw consent or stop receiving communications. You can reach us at <a href="mailto:Chanakyaiasgurul@gmail.com">Chanakyaiasgurul@gmail.com</a>.</p><h2>7. Children</h2><p>Add the Institute’s policy for enquiries or course registrations from individuals under the age of 18, including any required parent or guardian involvement.</p><h2>8. Changes and contact</h2><p>We may update this policy when our practices change. Confirm the effective date and contact details before this page is made public. Contact: <a href="mailto:Chanakyaiasgurul@gmail.com">Chanakyaiasgurul@gmail.com</a>, or call 78039 98695 / 78282 13659 / 93013 19594.</p></> : <><h2>1. Website information</h2><p>This website provides general information about Chanakya IAS Gurukul and its preparation programmes. Course details, schedules, availability, faculty and delivery modes may vary by centre and batch.</p><h2>2. Enquiries and enrolment</h2><p>Submitting an enquiry does not constitute admission or reserve a seat. Enrolment is subject to the Institute’s confirmed application process, applicable course terms and seat availability.</p><h2>3. Fees, cancellations and refunds</h2><p>Ask the Institute for the current written fee schedule and applicable cancellation, transfer and refund policy before paying. Insert the complete, approved terms here before accepting online payments or enrolments.</p><h2>4. Examination information</h2><p>Exam dates, eligibility, syllabus and selection processes are determined by the relevant public service commission and may change. Refer to the current official notification. The Institute’s website is not an official commission website.</p><h2>5. Website content and availability</h2><p>We aim to keep website information current, but do not guarantee that every item is complete, error-free or continuously available. Course material and original website content may not be copied or redistributed without permission, subject to applicable law.</p><h2>6. External links</h2><p>Links to third-party websites are provided for convenience. The Institute does not control their content or privacy practices.</p><h2>7. Updates and contact</h2><p>These terms may be updated. Add the Institute’s full legal name, registered address, governing law, dispute resolution process and contact details before publication. Contact Chanakya IAS Gurukul at <a href="mailto:Chanakyaiasgurul@gmail.com">Chanakyaiasgurul@gmail.com</a> or call 78039 98695 / 78282 13659 / 93013 19594. Address: Mahendra Takij Square, Jaiman Colony, Barwani (MP).</p></>}</article></section></>
 }
 
-export function PrivacyPage() { return <LegalPage type="privacy"/> }
-export function TermsPage() { return <LegalPage type="terms"/> }
+export function PrivacyPage() { return <LegalPage type="privacy" /> }
+export function TermsPage() { return <LegalPage type="terms" /> }
