@@ -4,11 +4,12 @@ import {
   MapPin, Megaphone, Menu, MessageCircle, MonitorSmartphone, Newspaper, PenLine, Phone, PlayCircle,
   Quote, Star, Target, X,
 } from 'lucide-react'
-import chanakyaLogo from './assets/chanakya logo .png'
+import chanakyaLogo from './assets/chanakya-logo.png'
+import growthGraph from './assets/growth-graph.png'
 import classroomPhoto from './assets/gurukul-classroom.jpg'
 import familyPhoto from './assets/gurukul-family.jpg'
 import { AboutPage, BlogsPage, ContactPage, CoursesPage, ExamsPage, PrivacyPage, TeachersPage, TermsPage } from './Pages'
-import { CTABand, DeptGrid, EnquiryForm, FAQ, FacultyCard, FeatureTabs, Leaders, SectionHeading } from './components'
+import { CTABand, DeptCarousel, EnquiryForm, FAQ, FacultyCard, FeatureTabs, Leaders, SectionHeading } from './components'
 import { blogArticles, brand, contact, departments, faculty, faqs, reviews } from './data'
 
 const navItems = [
@@ -94,7 +95,7 @@ function Hero() {
       <div className="container hero-grid">
         <div className="hero-copy">
           <span className="pill"><Award size={16} /> {brand.type} · Barwani (MP)</span>
-          <h1>शून्य से <span className="hl">शिखर</span> तक का सफर</h1>
+          <h1>शून्य से <span className="hl">शिखर</span> तक का <span className="nowrap">सफर<img className="hero-graph" src={growthGraph} alt="" aria-hidden="true" /></span></h1>
           <p className="hero-lead">{brand.taglines[0]}</p>
           <p>{brand.name} is not just a coaching institute — it is a modern, disciplined and result-oriented institution for Civil Services and competitive exams.</p>
           <ul className="hero-points">
@@ -172,7 +173,7 @@ function Departments() {
           <SectionHeading eyebrow="Our departments · प्रमुख विभाग" title={<>One institute, <span className="hl">every major exam</span></>} copy="Choose your department to see the courses we run for it." />
           <a className="link-arrow" href="/courses">View all courses <ArrowRight size={17} /></a>
         </div>
-        <DeptGrid />
+        <DeptCarousel />
       </div>
     </section>
   )

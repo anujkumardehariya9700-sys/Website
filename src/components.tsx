@@ -1,7 +1,7 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
-import { ArrowRight, CheckCircle2, ChevronDown, ChevronRight, Home, Phone, Send } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { ArrowRight, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Home, Phone, Send } from 'lucide-react'
 import {
-  brand, contact, courses, deptByKey, departments, faculty, features, orgChart,
+  brand, contact, courses, deptByKey, departments, faculty, features, helpBg, orgChart,
   type Course, type DeptKey, type Department, type Faculty,
 } from './data'
 
@@ -36,6 +36,7 @@ export function DeptCard({ dept }: { dept: Department }) {
   const count = courses.filter((c) => c.dept === dept.key).length
   return (
     <a className={`dept-card tone-${dept.tone}`} href={`/courses?dept=${dept.key}`}>
+      <span className="card-bg" aria-hidden="true" style={{ backgroundImage: `url(${dept.photo})` }} />
       <span className="dept-icon"><Icon size={26} /></span>
       <div className="dept-text">
         <h3>{dept.name}</h3>
@@ -48,19 +49,97 @@ export function DeptCard({ dept }: { dept: Department }) {
   )
 }
 
+function DeptHelpCard() {
+  return (
+    <a className="dept-card dept-help" href="/contact">
+      <span className="card-bg" aria-hidden="true" style={{ backgroundImage: `url(${helpBg})` }} />
+      <span className="dept-icon"><Phone size={24} /></span>
+      <div className="dept-text">
+        <h3>Not sure which exam?</h3>
+        <span className="dept-hindi">निःशुल्क करियर काउंसलिंग</span>
+        <p>Talk to our counsellors and get a goal-based study plan.</p>
+      </div>
+      <span className="dept-foot">Book free counselling <ArrowRight size={16} /></span>
+    </a>
+  )
+}
+
 export function DeptGrid() {
   return (
     <div className="dept-grid">
       {departments.map((d) => <DeptCard key={d.key} dept={d} />)}
-      <a className="dept-card dept-help" href="/contact">
-        <span className="dept-icon"><Phone size={24} /></span>
-        <div className="dept-text">
-          <h3>Not sure which exam?</h3>
-          <span className="dept-hindi">निःशुल्क करियर काउंसलिंग</span>
-          <p>Talk to our counsellors and get a goal-based study plan.</p>
+      <DeptHelpCard />
+    </div>
+  )
+}
+
+/** Home-page slider: three cards in view, the centre one raised. Scroll, swipe or use the arrows. */
+export function DeptCarousel() {
+  const track = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(1)
+  const [paused, setPaused] = useState(false)
+  const total = departments.length + 1
+
+  const goTo = useCallback((i: number, smooth = true) => {
+    const el = track.current
+    const slide = el?.children[i] as HTMLElement | undefined
+    if (!el || !slide) return
+    setActive(i)
+    el.scrollTo({ left: slide.offsetLeft - (el.clientWidth - slide.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' })
+  }, [])
+
+  // Start with the second card centred so three cards fill the row.
+  useEffect(() => { goTo(1, false) }, [goTo])
+
+  // Track which card sits nearest the centre.
+  useEffect(() => {
+    const el = track.current
+    if (!el) return
+    const onScroll = () => {
+      const mid = el.scrollLeft + el.clientWidth / 2
+      let best = 0, dist = Infinity
+      Array.from(el.children).forEach((c, i) => {
+        const s = c as HTMLElement
+        const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid)
+        if (d < dist) { dist = d; best = i }
+      })
+      setActive(best)
+    }
+    el.addEventListener('scroll', onScroll, { passive: true })
+    return () => el.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Autoplay every 3 s, looping back to the start. Pauses only while the mouse is over the
+  // slider; after a touch it waits a few seconds and then carries on.
+  const resumeTimer = useRef(0)
+  useEffect(() => {
+    if (paused) return
+    const id = window.setTimeout(() => goTo((active + 1) % total), 3000)
+    return () => window.clearTimeout(id)
+  }, [active, paused, total, goTo])
+  useEffect(() => () => window.clearTimeout(resumeTimer.current), [])
+
+  const pause = () => { window.clearTimeout(resumeTimer.current); setPaused(true) }
+  const resume = () => setPaused(false)
+  const resumeLater = () => { window.clearTimeout(resumeTimer.current); resumeTimer.current = window.setTimeout(resume, 4000) }
+
+  return (
+    <div className="dept-carousel" onMouseEnter={pause} onMouseLeave={resume} onTouchStart={pause} onTouchEnd={resumeLater}>
+      <div className="dc-track" ref={track}>
+        {departments.map((d, i) => (
+          <div key={d.key} className={`dc-slide${i === active ? ' is-active' : ''}`}><DeptCard dept={d} /></div>
+        ))}
+        <div className={`dc-slide${active === total - 1 ? ' is-active' : ''}`}><DeptHelpCard /></div>
+      </div>
+      <div className="dc-controls">
+        <button className="dc-arrow" aria-label="Previous" onClick={() => goTo(Math.max(0, active - 1))} disabled={active === 0}><ChevronLeft size={20} /></button>
+        <div className="dc-dots">
+          {Array.from({ length: total }, (_, i) => (
+            <button key={i} aria-label={`Go to card ${i + 1}`}className={i === active ? 'active' : ''} onClick={() => goTo(i)} />
+          ))}
         </div>
-        <span className="dept-foot">Book free counselling <ArrowRight size={16} /></span>
-      </a>
+        <button className="dc-arrow" aria-label="Next" onClick={() => goTo(Math.min(total - 1, active + 1))} disabled={active === total - 1}><ChevronRight size={20} /></button>
+      </div>
     </div>
   )
 }
@@ -71,6 +150,7 @@ export function CourseCard({ course }: { course: Course }) {
   return (
     <article className="course-card">
       <div className={`course-head tone-${dept.tone}`}>
+        <span className="card-bg" aria-hidden="true" style={{ backgroundImage: `url(${dept.photo})` }} />
         <span className="course-head-icon"><Icon size={24} /></span>
         <span className="course-dept">{dept.name}</span>
         {course.badge && <span className="course-badge">{course.badge}</span>}

@@ -5,6 +5,16 @@ import {
 import anujPhoto from './assets/faculty/anuj-kumar.jpg'
 import ashishPhoto from './assets/faculty/ashish-mehra.jpg'
 import urmilaPhoto from './assets/faculty/urmila-rawat.jpg'
+import civilBg from './assets/dept/civil.jpg'
+import policeBg from './assets/dept/police.jpg'
+import forceBg from './assets/dept/force.jpg'
+import teacherBg from './assets/dept/teacher.jpg'
+import higherBg from './assets/dept/higher.jpg'
+import centralBg from './assets/dept/central.jpg'
+import foundationBg from './assets/dept/foundation.jpg'
+import helpBg from './assets/dept/help.jpg'
+
+export { helpBg }
 
 export const brand = {
   name: 'Chanakya IAS Gurukul',
@@ -36,16 +46,16 @@ export const img = (id: string, w = 800) => `https://images.unsplash.com/${id}?a
 
 export type DeptKey = 'civil' | 'police' | 'force' | 'teacher' | 'higher' | 'central' | 'foundation'
 
-export type Department = { key: DeptKey; name: string; hindi: string; icon: LucideIcon; tone: string; exams: string[]; text: string }
+export type Department = { key: DeptKey; name: string; hindi: string; icon: LucideIcon; tone: string; exams: string[]; text: string; photo: string }
 
 export const departments: Department[] = [
-  { key: 'civil', name: 'Civil Services', hindi: 'सिविल सेवा', icon: Landmark, tone: 'navy', exams: ['UPSC', 'MPPSC'], text: 'Prelims, Mains and Interview preparation for UPSC and MPPSC.' },
-  { key: 'police', name: 'Police Services', hindi: 'पुलिस सेवा', icon: Shield, tone: 'blue', exams: ['MP SI', 'MP Police'], text: 'Written exam preparation for MP Sub-Inspector and MP Police.' },
-  { key: 'force', name: 'Force', hindi: 'फोर्स', icon: Medal, tone: 'green', exams: ['Agniveer', 'SSC GD'], text: 'Complete written exam preparation for Agniveer and SSC GD.' },
-  { key: 'teacher', name: 'Teacher Education', hindi: 'शिक्षक परीक्षाएं', icon: School, tone: 'saffron', exams: ['Varg-3', 'Varg-2', 'Varg-1'], text: 'MP teacher eligibility & selection exams — primary to higher secondary.' },
-  { key: 'higher', name: 'Higher Education', hindi: 'उच्च शिक्षा', icon: GraduationCap, tone: 'plum', exams: ['UGC NET / SET', 'Assistant Professor'], text: 'Paper I & subject preparation for NET/SET and Assistant Professor.' },
-  { key: 'central', name: 'All India Competitive Exams', hindi: 'केंद्रीय परीक्षाएं', icon: Building2, tone: 'teal', exams: ['SSC', 'Banking', 'Railway'], text: 'Central government exams — SSC, Banking and Railway recruitment.' },
-  { key: 'foundation', name: 'Foundation', hindi: 'फाउंडेशन', icon: Sprout, tone: 'gold', exams: ['GS Foundation', 'ESB Foundation', 'SSC Foundation'], text: 'Build strong basics before you start exam-level preparation.' },
+  { key: 'civil', name: 'Civil Services', hindi: 'सिविल सेवा', icon: Landmark, tone: 'navy', exams: ['UPSC', 'MPPSC'], text: 'Prelims, Mains and Interview preparation for UPSC and MPPSC.', photo: civilBg },
+  { key: 'police', name: 'Police Services', hindi: 'पुलिस सेवा', icon: Shield, tone: 'blue', exams: ['MP SI', 'MP Police'], text: 'Written exam preparation for MP Sub-Inspector and MP Police.', photo: policeBg },
+  { key: 'force', name: 'Force', hindi: 'फोर्स', icon: Medal, tone: 'green', exams: ['Agniveer', 'SSC GD'], text: 'Complete written exam preparation for Agniveer and SSC GD.', photo: forceBg },
+  { key: 'teacher', name: 'Teacher Education', hindi: 'शिक्षक परीक्षाएं', icon: School, tone: 'saffron', exams: ['Varg-3', 'Varg-2', 'Varg-1'], text: 'MP teacher eligibility & selection exams — primary to higher secondary.', photo: teacherBg },
+  { key: 'higher', name: 'Higher Education', hindi: 'उच्च शिक्षा', icon: GraduationCap, tone: 'plum', exams: ['UGC NET / SET', 'Assistant Professor'], text: 'Paper I & subject preparation for NET/SET and Assistant Professor.', photo: higherBg },
+  { key: 'central', name: 'All India Competitive Exams', hindi: 'केंद्रीय परीक्षाएं', icon: Building2, tone: 'teal', exams: ['SSC', 'Banking', 'Railway'], text: 'Central government exams — SSC, Banking and Railway recruitment.', photo: centralBg },
+  { key: 'foundation', name: 'Foundation', hindi: 'फाउंडेशन', icon: Sprout, tone: 'gold', exams: ['GS Foundation', 'ESB Foundation', 'SSC Foundation'], text: 'Build strong basics before you start exam-level preparation.', photo: foundationBg },
 ]
 
 export const deptByKey = Object.fromEntries(departments.map((d) => [d.key, d])) as Record<DeptKey, Department>
