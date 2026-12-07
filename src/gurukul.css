@@ -169,3 +169,69 @@
 .avatar-lg { width: 128px; height: 128px; font-size: 34px; }
 .faculty-card .avatar.has-photo { box-shadow: 0 0 0 3px var(--accent), 0 10px 24px rgba(11, 37, 69, .18); }
 .leaders .avatar { width: 52px; height: 52px; }
+
+/* Growth graph beside the hero heading */
+.hero h1 { line-height: 1.3; }
+.hero h1 .nowrap { white-space: nowrap; }
+.hero-graph { display: inline-block; height: 1.45em; width: auto; margin: -.7em 0 0 .25em; vertical-align: -.18em; filter: drop-shadow(0 6px 14px rgba(245, 158, 11, .28)); animation: graph-rise .9s ease-out both .2s; }
+@keyframes graph-rise { from { opacity: 0; transform: translate(-10px, 12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-graph { animation: none; } }
+
+/* About: Director, Founder & Administration Head in one row */
+.leaders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; flex-wrap: nowrap; }
+.leaders > div { flex-direction: column; justify-content: flex-start; gap: 10px; padding: 16px 10px 14px; border: 1px solid var(--line); border-radius: 16px; background: #fff; text-align: center; transition: transform .25s, box-shadow .25s; }
+.leaders > div:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.leaders .avatar { width: 68px; height: 68px; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--accent); }
+.leaders b { font-size: 15px; line-height: 1.3; }
+.leaders small { display: block; margin-top: 3px; color: var(--accent-ink); font-size: 12.5px; font-weight: 600; letter-spacing: .3px; text-transform: uppercase; }
+@media (max-width: 640px) {
+  .leaders { gap: 8px; }
+  .leaders > div { padding: 12px 4px; }
+  .leaders .avatar { width: 54px; height: 54px; }
+  .leaders b { font-size: 13px; }
+  .leaders small { font-size: 10.5px; letter-spacing: 0; }
+}
+
+/* Home: department slider — 3 in view, centre card raised */
+.dept-carousel { --gap: 22px; --card: calc((100cqw - 2 * var(--gap)) / 3); container-type: inline-size; position: relative; }
+.dc-track { display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 34px calc(50cqw - var(--card) / 2) 72px; margin: -14px 0 -36px; scrollbar-width: none; }
+.dc-track::-webkit-scrollbar { display: none; }
+.dc-slide { flex: 0 0 var(--card); display: flex; scroll-snap-align: center; opacity: .92; transform: scale(.92); transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .45s; }
+.dc-slide > .dept-card { flex: 1; }
+.dc-slide.is-active { opacity: 1; transform: translateY(-18px) scale(1.03); }
+.dc-slide.is-active > .dept-card { box-shadow: 0 22px 44px rgba(11, 37, 69, .16); border-color: transparent; }
+.dc-slide.is-active > .dept-card .dept-icon { background: linear-gradient(135deg, var(--t1), var(--t2)); color: #fff; }
+.dc-slide > .dept-card:hover { transform: none; }
+.dc-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 6px; }
+.dc-arrow { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--navy); cursor: pointer; transition: all .2s; }
+.dc-arrow:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); }
+.dc-arrow:disabled { opacity: .4; cursor: default; }
+.dc-dots { display: flex; gap: 8px; }
+.dc-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 99px; background: #c8d3e3; cursor: pointer; transition: all .3s; }
+.dc-dots button.active { width: 28px; background: var(--accent); }
+@media (max-width: 960px) { .dept-carousel { --card: 46cqw; } }
+@media (max-width: 640px) { .dept-carousel { --gap: 14px; --card: 76cqw; } .dc-slide.is-active { transform: translateY(-12px) scale(1.02); } }
+@media (prefers-reduced-motion: reduce) { .dc-track { scroll-behavior: auto; } .dc-slide { transition: none; } }
+
+/* Blurred, topic-related photo behind department & course cards */
+.card-bg { position: absolute; inset: -16px; z-index: 0; background-size: cover; background-position: center; filter: blur(1.2px) saturate(1.1); transform: scale(1.04); pointer-events: none; transition: filter .45s, transform .6s; }
+.dept-card { isolation: isolate; }
+.dept-card > :not(.card-bg) { position: relative; z-index: 1; }
+.dept-card::before { z-index: 2; }
+.dept-card::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, .80) 42%, rgba(255, 255, 255, .95) 100%); pointer-events: none; transition: background .45s; }
+.dept-card:hover .card-bg, .dc-slide.is-active .card-bg { filter: blur(0) saturate(1.15); transform: scale(1.08); }
+.dc-slide.is-active .dept-card::after, .dept-card:hover::after { background: linear-gradient(180deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, .76) 44%, rgba(255, 255, 255, .95) 100%); }
+.dept-card .chips span { background: rgba(255, 255, 255, .85); }
+.dept-help::after { background: linear-gradient(180deg, rgba(11, 37, 69, .55), rgba(29, 78, 137, .88)); }
+.dc-slide.is-active .dept-help::after, .dept-help:hover::after { background: linear-gradient(180deg, rgba(11, 37, 69, .4), rgba(29, 78, 137, .85)); }
+.course-head { overflow: hidden; isolation: isolate; }
+.course-head > :not(.card-bg) { position: relative; z-index: 1; }
+.course-head .card-bg { filter: blur(.6px) saturate(1.1); }
+.course-head::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(135deg, var(--t1), var(--t2)); opacity: .5; }
+@media (prefers-reduced-motion: reduce) { .card-bg { transition: none; } }
+.dept-card:not(.dept-help) h3, .dept-card:not(.dept-help) .dept-hindi, .dept-card:not(.dept-help) p { text-shadow: 0 0 6px rgba(255, 255, 255, .95), 0 1px 2px rgba(255, 255, 255, .9); }
+.dept-card:not(.dept-help) p { color: #111; font-weight: 500; }
+.dept-card:not(.dept-help) h3 { color: #000; }
+.dept-card:not(.dept-help) .chips span { color: #111; font-weight: 500; }
+.dept-card:not(.dept-help) .dept-foot { color: #111; }
+.course-head > span:not(.card-bg):not(.course-badge) { text-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
